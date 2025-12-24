@@ -1,0 +1,355 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@layer base {
+  :root {
+    /* Arcade Cyberpunk Theme */
+    --background: 230 25% 7%;
+    --foreground: 180 100% 90%;
+
+    --card: 230 30% 10%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 230 30% 12%;
+    --popover-foreground: 180 100% 90%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 230 25% 7%;
+
+    --secondary: 300 100% 60%;
+    --secondary-foreground: 230 25% 7%;
+
+    --muted: 230 20% 20%;
+    --muted-foreground: 180 30% 60%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 230 25% 7%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 50% 30%;
+    --input: 230 30% 15%;
+    --ring: 180 100% 50%;
+
+    --radius: 0.25rem;
+
+    /* Custom Arcade Colors */
+    --neon-cyan: 180 100% 50%;
+    --neon-pink: 320 100% 60%;
+    --neon-purple: 270 100% 60%;
+    --neon-yellow: 50 100% 50%;
+    --neon-green: 120 100% 45%;
+    --neon-orange: 30 100% 55%;
+    --neon-red: 0 100% 55%;
+
+    /* Gradients */
+    --gradient-cyber: linear-gradient(135deg, hsl(var(--neon-cyan)), hsl(var(--neon-purple)));
+    --gradient-sunset: linear-gradient(135deg, hsl(var(--neon-pink)), hsl(var(--neon-orange)));
+    --gradient-matrix: linear-gradient(180deg, hsl(var(--neon-green)), hsl(var(--background)));
+
+    /* Glow Effects */
+    --glow-cyan: 0 0 20px hsl(var(--neon-cyan) / 0.5), 0 0 40px hsl(var(--neon-cyan) / 0.3);
+    --glow-pink: 0 0 20px hsl(var(--neon-pink) / 0.5), 0 0 40px hsl(var(--neon-pink) / 0.3);
+    --glow-purple: 0 0 20px hsl(var(--neon-purple) / 0.5), 0 0 40px hsl(var(--neon-purple) / 0.3);
+    --glow-yellow: 0 0 20px hsl(var(--neon-yellow) / 0.5), 0 0 40px hsl(var(--neon-yellow) / 0.3);
+    --glow-green: 0 0 20px hsl(var(--neon-green) / 0.5), 0 0 40px hsl(var(--neon-green) / 0.3);
+
+    --sidebar-background: 230 25% 7%;
+    --sidebar-foreground: 180 100% 90%;
+    --sidebar-primary: 180 100% 50%;
+    --sidebar-primary-foreground: 230 25% 7%;
+    --sidebar-accent: 230 30% 15%;
+    --sidebar-accent-foreground: 180 100% 90%;
+    --sidebar-border: 180 50% 30%;
+    --sidebar-ring: 180 100% 50%;
+  }
+
+  .dark {
+    --background: 230 25% 5%;
+    --foreground: 180 100% 90%;
+
+    --card: 230 30% 8%;
+    --card-foreground: 180 100% 90%;
+
+    --popover: 230 30% 10%;
+    --popover-foreground: 180 100% 90%;
+
+    --primary: 180 100% 50%;
+    --primary-foreground: 230 25% 7%;
+
+    --secondary: 300 100% 60%;
+    --secondary-foreground: 230 25% 7%;
+
+    --muted: 230 20% 15%;
+    --muted-foreground: 180 30% 50%;
+
+    --accent: 45 100% 50%;
+    --accent-foreground: 230 25% 7%;
+
+    --destructive: 0 100% 50%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 180 50% 25%;
+    --input: 230 30% 12%;
+    --ring: 180 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+@layer components {
+  .font-arcade {
+    font-family: 'Press Start 2P', cursive;
+  }
+
+  .font-cyber {
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .font-tech {
+    font-family: 'Rajdhani', sans-serif;
+  }
+
+  /* Neon Text Effects */
+  .text-neon-cyan {
+    color: hsl(var(--neon-cyan));
+    text-shadow: var(--glow-cyan);
+  }
+
+  .text-neon-pink {
+    color: hsl(var(--neon-pink));
+    text-shadow: var(--glow-pink);
+  }
+
+  .text-neon-purple {
+    color: hsl(var(--neon-purple));
+    text-shadow: var(--glow-purple);
+  }
+
+  .text-neon-yellow {
+    color: hsl(var(--neon-yellow));
+    text-shadow: var(--glow-yellow);
+  }
+
+  .text-neon-green {
+    color: hsl(var(--neon-green));
+    text-shadow: var(--glow-green);
+  }
+
+  /* Neon Borders */
+  .border-neon-cyan {
+    border-color: hsl(var(--neon-cyan));
+    box-shadow: var(--glow-cyan), inset 0 0 20px hsl(var(--neon-cyan) / 0.1);
+  }
+
+  .border-neon-pink {
+    border-color: hsl(var(--neon-pink));
+    box-shadow: var(--glow-pink), inset 0 0 20px hsl(var(--neon-pink) / 0.1);
+  }
+
+  .border-neon-purple {
+    border-color: hsl(var(--neon-purple));
+    box-shadow: var(--glow-purple), inset 0 0 20px hsl(var(--neon-purple) / 0.1);
+  }
+
+  /* Arcade Card */
+  .arcade-card {
+    @apply relative overflow-hidden rounded-sm;
+    background: linear-gradient(135deg, hsl(var(--card)) 0%, hsl(230 30% 12%) 100%);
+    border: 2px solid hsl(var(--neon-cyan) / 0.5);
+    box-shadow: 
+      0 0 15px hsl(var(--neon-cyan) / 0.2),
+      inset 0 0 30px hsl(var(--neon-cyan) / 0.05);
+  }
+
+  .arcade-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, hsl(var(--neon-cyan)), transparent);
+  }
+
+  /* Scanline Effect */
+  .scanlines::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      hsl(var(--background) / 0.03) 2px,
+      hsl(var(--background) / 0.03) 4px
+    );
+    pointer-events: none;
+  }
+
+  /* Pixel Border */
+  .pixel-border {
+    box-shadow: 
+      4px 4px 0 0 hsl(var(--neon-cyan)),
+      8px 8px 0 0 hsl(var(--neon-pink) / 0.5);
+  }
+
+  /* Stat Bar */
+  .stat-bar {
+    @apply relative h-4 w-full overflow-hidden rounded-sm;
+    background: hsl(var(--muted));
+    border: 1px solid hsl(var(--border));
+  }
+
+  .stat-bar-fill {
+    @apply h-full transition-all duration-1000 ease-out;
+    box-shadow: 0 0 10px currentColor;
+  }
+
+  /* Glitch Effect */
+  @keyframes glitch {
+    0% {
+      transform: translate(0);
+    }
+    20% {
+      transform: translate(-2px, 2px);
+    }
+    40% {
+      transform: translate(-2px, -2px);
+    }
+    60% {
+      transform: translate(2px, 2px);
+    }
+    80% {
+      transform: translate(2px, -2px);
+    }
+    100% {
+      transform: translate(0);
+    }
+  }
+
+  .glitch-text:hover {
+    animation: glitch 0.3s ease infinite;
+  }
+
+  /* Blink Animation */
+  @keyframes blink {
+    0%, 50% { opacity: 1; }
+    51%, 100% { opacity: 0; }
+  }
+
+  .blink {
+    animation: blink 1s infinite;
+  }
+
+  /* Pulse Glow */
+  @keyframes pulse-glow {
+    0%, 100% {
+      box-shadow: 0 0 5px hsl(var(--neon-cyan) / 0.5), 0 0 20px hsl(var(--neon-cyan) / 0.3);
+    }
+    50% {
+      box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.8), 0 0 40px hsl(var(--neon-cyan) / 0.5);
+    }
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s ease-in-out infinite;
+  }
+
+  /* Float Animation */
+  @keyframes float {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-10px); }
+  }
+
+  .float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  /* Type Animation */
+  @keyframes typewriter {
+    from { width: 0; }
+    to { width: 100%; }
+  }
+
+  .typewriter {
+    overflow: hidden;
+    white-space: nowrap;
+    animation: typewriter 2s steps(40) forwards;
+  }
+
+  /* Slide Up */
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .slide-up {
+    animation: slide-up 0.6s ease-out forwards;
+  }
+
+  /* Power Up Effect */
+  @keyframes power-up {
+    0% {
+      transform: scale(0.8);
+      opacity: 0;
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  .power-up {
+    animation: power-up 0.5s ease-out forwards;
+  }
+
+  /* Grid Background */
+  .grid-bg {
+    background-image: 
+      linear-gradient(hsl(var(--neon-cyan) / 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--neon-cyan) / 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+  }
+
+  /* Section Glow Line */
+  .section-line {
+    @apply h-px w-full;
+    background: linear-gradient(90deg, transparent, hsl(var(--neon-cyan)), hsl(var(--neon-pink)), transparent);
+  }
+}
+
+@layer utilities {
+  .text-shadow-glow {
+    text-shadow: 0 0 10px currentColor, 0 0 20px currentColor;
+  }
+}
